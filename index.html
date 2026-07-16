@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>هان؟ چی؟</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- chalk dust background layer -->
+<div class="dust-layer" aria-hidden="true"></div>
+
+<!-- ===================== 1. SPLASH SCREEN ===================== -->
+<section id="screen-splash" class="screen active">
+  <div class="splash-inner">
+    <div class="logo-badge">
+      <span class="logo-line logo-line-1">هان؟</span>
+      <span class="logo-line logo-line-2">چی؟</span>
+    </div>
+    <p class="splash-credit">Designed by<br><strong>Saeed Sahebelm</strong></p>
+    <div class="chalk-dot-loader"><span></span><span></span><span></span></div>
+  </div>
+</section>
+
+<!-- ===================== 2. MAIN MENU ===================== -->
+<section id="screen-menu" class="screen">
+  <header class="menu-header">
+    <h1 class="game-title">هان؟ چی؟</h1>
+    <p class="game-subtitle">بازی حدس کلمه‌ی دورهمی</p>
+  </header>
+
+  <nav class="menu-list">
+    <button class="menu-btn menu-btn-primary" data-action="new-game">
+      <span class="menu-btn-icon">🎮</span>
+      <span>بازی جدید</span>
+    </button>
+    <button class="menu-btn" data-action="open-settings">
+      <span class="menu-btn-icon">⚙️</span>
+      <span>تنظیمات</span>
+    </button>
+    <button class="menu-btn" data-action="open-about">
+      <span class="menu-btn-icon">ℹ️</span>
+      <span>درباره بازی</span>
+    </button>
+  </nav>
+
+  <footer class="menu-footer">Designed by Saeed Sahebelm</footer>
+</section>
+
+<!-- ===================== 3. SETTINGS ===================== -->
+<section id="screen-settings" class="screen">
+  <header class="sub-header">
+    <button class="icon-btn" data-action="back-to-menu" aria-label="بازگشت">→</button>
+    <h2>تنظیمات</h2>
+  </header>
+
+  <div class="settings-body">
+
+    <div class="setting-card">
+      <h3>امتیاز نهایی برای برنده شدن</h3>
+      <div class="chip-row" data-setting="targetScore">
+        <button class="chip" data-value="5">۵</button>
+        <button class="chip" data-value="10">۱۰</button>
+        <button class="chip" data-value="15">۱۵</button>
+        <button class="chip" data-value="20">۲۰</button>
+      </div>
+    </div>
+
+    <div class="setting-card">
+      <h3>نمایش دسته‌بندی</h3>
+      <div class="toggle-row" data-setting="showCategory">
+        <span>روشن / خاموش</span>
+        <label class="switch">
+          <input type="checkbox" id="toggle-category">
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="setting-card">
+      <h3>تایمر هر نوبت</h3>
+      <div class="chip-row" data-setting="timer">
+        <button class="chip" data-value="0">خاموش</button>
+        <button class="chip" data-value="20">۲۰ ثانیه</button>
+        <button class="chip" data-value="30">۳۰ ثانیه</button>
+        <button class="chip" data-value="60">۶۰ ثانیه</button>
+      </div>
+    </div>
+
+    <div class="setting-card">
+      <h3>افکت صوتی</h3>
+      <div class="toggle-row" data-setting="sfx">
+        <span>روشن / خاموش</span>
+        <label class="switch">
+          <input type="checkbox" id="toggle-sfx">
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="setting-card">
+      <h3>موسیقی</h3>
+      <div class="toggle-row" data-setting="music">
+        <span>روشن / خاموش</span>
+        <label class="switch">
+          <input type="checkbox" id="toggle-music">
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+        </label>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== 4. ABOUT ===================== -->
+<section id="screen-about" class="screen">
+  <header class="sub-header">
+    <button class="icon-btn" data-action="back-to-menu" aria-label="بازگشت">→</button>
+    <h2>درباره بازی</h2>
+  </header>
+  <div class="about-body">
+    <div class="logo-badge logo-badge-small">
+      <span class="logo-line logo-line-1">هان؟</span>
+      <span class="logo-line logo-line-2">چی؟</span>
+    </div>
+    <p>یک بازی دورهمی حدس کلمه، مناسب خانواده و دوستان. حروف کلمه‌ی مخفی را پیدا کنید، زودتر از بقیه حدس بزنید و امتیاز جمع کنید!</p>
+    <p class="about-credit">طراحی و توسعه:<br><strong>Saeed Sahebelm</strong></p>
+  </div>
+</section>
+
+<!-- ===================== 5. PLAYERS SETUP ===================== -->
+<section id="screen-players" class="screen">
+  <header class="sub-header">
+    <button class="icon-btn" data-action="back-to-menu" aria-label="بازگشت">→</button>
+    <h2>بازیکن‌ها</h2>
+  </header>
+
+  <div class="players-body">
+    <div class="setting-card">
+      <h3>تعداد بازیکنان</h3>
+      <div class="stepper">
+        <button class="stepper-btn" data-action="dec-players">−</button>
+        <span id="player-count-display">۲</span>
+        <button class="stepper-btn" data-action="inc-players">+</button>
+      </div>
+    </div>
+
+    <div id="player-name-list" class="player-name-list"></div>
+
+    <button class="menu-btn menu-btn-primary" data-action="start-round-flow">
+      <span>شروع بازی</span>
+    </button>
+  </div>
+</section>
+
+<!-- ===================== 6. TURN HANDOFF ===================== -->
+<section id="screen-turn" class="screen">
+  <div class="turn-inner">
+    <p class="turn-label">نوبت</p>
+    <h2 id="turn-player-name" class="turn-player-name">—</h2>
+    <p class="turn-hint">گوشی رو بده به بازیکن بعدی 👆</p>
+    <button class="menu-btn menu-btn-primary" data-action="begin-turn">شروع نوبت</button>
+  </div>
+</section>
+
+<!-- ===================== 7. MAIN GAME ===================== -->
+<section id="screen-game" class="screen">
+
+  <header class="game-top-bar">
+    <button class="icon-btn small" data-action="quit-to-menu" aria-label="خروج">×</button>
+    <div class="current-player-pill">
+      نوبت: <strong id="game-current-player">—</strong>
+    </div>
+    <div id="game-timer" class="game-timer hidden">۳۰</div>
+  </header>
+
+  <div id="game-category" class="game-category hidden">دسته: <span></span></div>
+
+  <div class="scoreboard" id="scoreboard"></div>
+
+  <div class="word-display" id="word-display"></div>
+
+  <div class="wrong-letters-box">
+    <span class="wrong-letters-label">حروف اشتباه:</span>
+    <span id="wrong-letters-list" class="wrong-letters-list">—</span>
+  </div>
+
+  <div class="keyboard" id="keyboard"></div>
+
+</section>
+
+<!-- guess-word modal -->
+<div id="modal-guess" class="modal hidden">
+  <div class="modal-card">
+    <p class="modal-title">حرف درست بود! 🎉</p>
+    <p class="modal-sub">آیا می‌خوای کلمه رو حدس بزنی؟</p>
+    <div class="modal-actions">
+      <button class="menu-btn" data-action="decline-guess">نه، ادامه بده</button>
+      <button class="menu-btn menu-btn-primary" data-action="accept-guess">بله، حدس می‌زنم</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-guess-input" class="modal hidden">
+  <div class="modal-card">
+    <p class="modal-title">کلمه رو بنویس</p>
+    <input type="text" id="guess-input" class="guess-input" placeholder="کلمه...">
+    <div class="modal-actions">
+      <button class="menu-btn" data-action="cancel-guess-input">انصراف</button>
+      <button class="menu-btn menu-btn-primary" data-action="submit-guess">ثبت حدس</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-round-result" class="modal hidden">
+  <div class="modal-card">
+    <p class="modal-title" id="round-result-title">—</p>
+    <p class="modal-sub" id="round-result-sub">—</p>
+    <button class="menu-btn menu-btn-primary" data-action="next-round">مرحله بعد</button>
+  </div>
+</div>
+
+<!-- ===================== 8. WINNER SCREEN ===================== -->
+<section id="screen-winner" class="screen">
+  <div class="winner-inner">
+    <div class="trophy">🏆</div>
+    <p class="winner-title">تبریک!</p>
+    <h2 id="winner-name" class="winner-name">—</h2>
+    <p class="winner-sub">برنده بازی شد</p>
+
+    <div class="final-scoreboard" id="final-scoreboard"></div>
+
+    <div class="winner-actions">
+      <button class="menu-btn menu-btn-primary" data-action="replay">بازی مجدد</button>
+      <button class="menu-btn" data-action="to-menu-from-winner">بازگشت به منو</button>
+    </div>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
